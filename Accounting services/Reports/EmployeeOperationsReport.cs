@@ -20,7 +20,7 @@ public sealed class EmployeeOperationsReport(
                 throw new ArgumentException("Начало периода должно быть не позже окончания.");
 
             var employee = employees.ReadEmployeeById(employeeId);
-            // Work reports in the period may refer to contracts signed before it.
+
             var allContracts = contracts.ReadContracts().ToDictionary(x => x.Id);
             var organizationNames = organizations.ReadOrganizations().ToDictionary(x => x.Id, x => x.Name);
             var contractRows = allContracts.Values
