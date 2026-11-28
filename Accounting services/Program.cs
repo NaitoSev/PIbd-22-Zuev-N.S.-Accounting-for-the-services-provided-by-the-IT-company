@@ -1,3 +1,4 @@
+using ItServiceAccounting.Reports;
 using ItServiceAccounting.Data;
 using ItServiceAccounting.Forms;
 using ItServiceAccounting.Repositories;
@@ -45,6 +46,9 @@ internal static class Program
         container.RegisterType<IServiceRepository, ServiceRepository>();
         container.RegisterType<IContractRepository, ContractRepository>();
         container.RegisterType<IWorkReportRepository, WorkReportRepository>();
+        container.RegisterType<DirectoryReport>();
+        container.RegisterType<EmployeeOperationsReport>();
+        container.RegisterType<ContractsChartReport>();
         return container;
     }
 }

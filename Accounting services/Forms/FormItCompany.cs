@@ -1,4 +1,5 @@
-﻿using Unity;
+using ItServiceAccounting.Forms.Reports;
+using Unity;
 
 namespace ItServiceAccounting.Forms;
 
@@ -9,8 +10,27 @@ public partial class FormItCompany : Form
     public FormItCompany(IUnityContainer container)
     {
         InitializeComponent();
+        reportsToolStripMenuItem.DropDownItems.Add("Справочники в Word", null,
+            (_, _) => OpenReport<FormDirectoryReport>());
+        reportsToolStripMenuItem.DropDownItems.Add("Операции сотрудника в Excel", null,
+            (_, _) => OpenReport<FormEmployeeOperationsReport>());
+        reportsToolStripMenuItem.DropDownItems.Add("Диаграмма договоров в PDF", null,
+            (_, _) => OpenReport<FormContractsChartReport>());
         _container = container ??
             throw new ArgumentNullException(nameof(container));
+    }
+
+    private void OpenReport<T>() where T : Form
+    {
+        try
+        {
+            using var form = _container.Resolve<T>();
+            form.ShowDialog(this);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(this, ex.Message, "Ошибка открытия отчёта", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
     }
 
     private void OrganizationsToolStripMenuItem_Click(object sender, EventArgs e)
